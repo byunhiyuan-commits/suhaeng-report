@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2학년 수행평가 결과 분석 리포트 (공개본)</title>
+<style>
+:root{--surface:#ffffff;--page:#f6f7f9;--text:#191919;--text2:#5c5c5c;--line:#e3e5e8;--accent:#257de0;
+--bar:#257de0;--bar-total:#1a4f8f;--range:#191919;
+--gA:#1a4f8f;--gB:#257de0;--gC:#7fb2ee;--gD:#cfe1f7;--ok:#008a17;--warn:#b35c00;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:14.5px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:24px;margin:0 0 4px} header p{margin:0;color:var(--text2)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-top:18px}
+h2{font-size:18px;margin:0 0 12px} h3{font-size:15px;margin:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{color:var(--text2);font-size:13px} .kpi .v{font-size:26px;font-weight:700;line-height:1.3} .kpi .s{color:var(--text2);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:center}
+thead th{background:#f0f3f7;font-weight:600} td.l{text-align:left} tr.sum{background:#f3f7fd;font-weight:600}
+small{color:var(--text2)} .note{color:var(--text2);font-size:12.5px;margin:8px 0 0}
+.charts{display:grid;grid-template-columns:1fr;gap:6px}
+svg{width:100%;max-width:820px;height:auto;display:block;margin:0 auto}
+.grid{stroke:var(--line);stroke-width:1} .base{stroke:#9aa0a6;stroke-width:1}
+.axis{fill:var(--text2);font-size:12px} .lbl{fill:var(--text);font-size:13px}
+.bar{fill:var(--bar)} .bar.total{fill:var(--bar-total)} .range{stroke:var(--range);stroke-width:2}
+.val{fill:var(--text);font-size:13px;font-weight:700}
+.gA{fill:var(--gA)} .gB{fill:var(--gB)} .gC{fill:var(--gC)} .gD{fill:var(--gD)}
+.seg{font-size:12.5px;font-weight:700} .segA,.segB{fill:#fff} .segC,.segD{fill:#191919}
+.hit:hover .bar,.hit:hover rect[class^=g]{opacity:.85}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text2);margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:7px 10px;border-radius:8px;font-size:12.5px;line-height:1.5;display:none;z-index:9;white-space:nowrap}
+#tip b{display:block}
+.tb{display:grid;grid-template-columns:230px 1fr 34px;align-items:center;gap:10px;font-size:13px;margin:4px 0}
+.tbbar{background:#f0f2f5;border-radius:4px;height:14px;overflow:hidden} .tbbar i{display:block;height:100%;border-radius:4px}
+.tbbar i.긍정{background:#008a17} .tbbar i.요청{background:#257de0} .tbbar i.확인{background:#b35c00} .tbbar i.기타{background:#9aa0a6}
+.tbn{text-align:right;font-weight:600}
+details.theme{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px}
+details.theme summary{cursor:pointer;padding:11px 0;display:flex;gap:10px;align-items:center;list-style:none}
+details.theme summary::-webkit-details-marker{display:none}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:999px;color:#fff;background:#9aa0a6}
+.긍정 .tag{background:#008a17} .요청 .tag{background:#257de0} .확인 .tag{background:#b35c00}
+.cnt{margin-left:auto;color:var(--text2);font-size:13px}
+.summ{margin:0 0 6px;color:var(--text2)} details ul{margin:0 0 12px;padding-left:20px} details li{margin:3px 0}
+.who{color:var(--text2);font-size:12px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:13px}
+.rules li{margin:3px 0} .scroll{overflow-x:auto} .scroll table{min-width:680px}
+.hl{background:#fff7e0;border-left:4px solid #f2a600;padding:10px 14px;border-radius:6px;margin-top:10px}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)} .tb{grid-template-columns:140px 1fr 30px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-size:11.5px} .wrap{max-width:none;padding:0}
+ section,.kpi{break-inside:avoid;border-color:#ccc} section{padding:12px 14px;margin-top:10px}
+ details.theme{break-inside:avoid} details.theme > *:not(summary){display:block}
+ #tip{display:none!important} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body><div class="wrap">
+<header><h1>2학년 수행평가 결과 분석 리포트 <small style="font-size:14px">공개본</small></h1>
+<p>대상: 2학년 1~3반 45명 · 평가 항목: 탐구보고서(40) + 모둠발표(30) + 성찰일지(30) = 100점 · 설문: 수업만족도(5점), 수업 건의사항</p></header>
+
+<div class="kpis">
+ <div class="kpi"><div class="k">전체 평균</div><div class="v">80.4점</div><div class="s">표준편차 14.7 · 중앙값 84.0</div></div>
+ <div class="kpi"><div class="k">A등급(90점 이상)</div><div class="v">16명</div><div class="s">전체의 36%</div></div>
+ <div class="kpi"><div class="k">확인 필요 학생</div><div class="v">5명</div><div class="s">결시·미제출·빈칸 (0점 처리)</div></div>
+ <div class="kpi"><div class="k">수업만족도 평균</div><div class="v">4.19</div><div class="s">5점 만점 · 응답 43명</div></div>
+</div>
+
+<section><h2>1. 반별 통계</h2>
+<div class="charts">
+ <div><h3>반별 총점 평균 (막대)과 최고·최저점 범위 (세로선)</h3><svg viewBox="0 0 640 300" role="img" aria-label="반별 총점 평균과 최고·최저점"><line x1="56" x2="620" y1="256.0" y2="256.0" class="grid"/><text x="48" y="260.0" class="axis" text-anchor="end">0</text><line x1="56" x2="620" y1="209.6" y2="209.6" class="grid"/><text x="48" y="213.6" class="axis" text-anchor="end">20</text><line x1="56" x2="620" y1="163.2" y2="163.2" class="grid"/><text x="48" y="167.2" class="axis" text-anchor="end">40</text><line x1="56" x2="620" y1="116.8" y2="116.8" class="grid"/><text x="48" y="120.8" class="axis" text-anchor="end">60</text><line x1="56" x2="620" y1="70.4" y2="70.4" class="grid"/><text x="48" y="74.4" class="axis" text-anchor="end">80</text><line x1="56" x2="620" y1="24.0" y2="24.0" class="grid"/><text x="48" y="28.0" class="axis" text-anchor="end">100</text><g class="hit" data-tip="2학년 1반|평균 79.7점|최고 99점 · 최저 46점|표준편차 15.6|인원 15명"><rect x="60.0" y="24" width="133.0" height="232" fill="transparent"/><path class="bar" d="M98.5,256.0 V75.0 a4,4 0 0 1 4,-4 H150.5 a4,4 0 0 1 4,4 V256.0 Z"/><line class="range" x1="126.5" x2="126.5" y1="26.3" y2="149.3"/><line class="range" x1="118.5" x2="134.5" y1="26.3" y2="26.3"/><line class="range" x1="118.5" x2="134.5" y1="149.3" y2="149.3"/><text x="160.5" y="75.0" class="val">79.7</text><text x="126.5" y="276" class="axis lbl" text-anchor="middle">2학년 1반</text></g><g class="hit" data-tip="2학년 2반|평균 78.7점|최고 99점 · 최저 42점|표준편차 15.8|인원 15명"><rect x="201.0" y="24" width="133.0" height="232" fill="transparent"/><path class="bar" d="M239.5,256.0 V77.3 a4,4 0 0 1 4,-4 H291.5 a4,4 0 0 1 4,4 V256.0 Z"/><line class="range" x1="267.5" x2="267.5" y1="26.3" y2="158.6"/><line class="range" x1="259.5" x2="275.5" y1="26.3" y2="26.3"/><line class="range" x1="259.5" x2="275.5" y1="158.6" y2="158.6"/><text x="301.5" y="77.3" class="val">78.7</text><text x="267.5" y="276" class="axis lbl" text-anchor="middle">2학년 2반</text></g><g class="hit" data-tip="2학년 3반|평균 82.8점|최고 97점 · 최저 49점|표준편차 12.1|인원 15명"><rect x="342.0" y="24" width="133.0" height="232" fill="transparent"/><path class="bar" d="M380.5,256.0 V67.9 a4,4 0 0 1 4,-4 H432.5 a4,4 0 0 1 4,4 V256.0 Z"/><line class="range" x1="408.5" x2="408.5" y1="31.0" y2="142.3"/><line class="range" x1="400.5" x2="416.5" y1="31.0" y2="31.0"/><line class="range" x1="400.5" x2="416.5" y1="142.3" y2="142.3"/><text x="442.5" y="67.9" class="val">82.8</text><text x="408.5" y="276" class="axis lbl" text-anchor="middle">2학년 3반</text></g><g class="hit" data-tip="전체|평균 80.4점|최고 99점 · 최저 42점|표준편차 14.7|인원 45명"><rect x="483.0" y="24" width="133.0" height="232" fill="transparent"/><path class="bar total" d="M521.5,256.0 V73.4 a4,4 0 0 1 4,-4 H573.5 a4,4 0 0 1 4,4 V256.0 Z"/><line class="range" x1="549.5" x2="549.5" y1="26.3" y2="158.6"/><line class="range" x1="541.5" x2="557.5" y1="26.3" y2="26.3"/><line class="range" x1="541.5" x2="557.5" y1="158.6" y2="158.6"/><text x="583.5" y="73.4" class="val">80.4</text><text x="549.5" y="276" class="axis lbl" text-anchor="middle">전체</text></g><line x1="56" x2="620" y1="256.0" y2="256.0" class="base"/></svg></div>
+ <div><h3>반별 등급 분포</h3>
+ <div class="legend"><span><i style="background:var(--gA)"></i>A (90점 이상)</span><span><i style="background:var(--gB)"></i>B (80~89점)</span><span><i style="background:var(--gC)"></i>C (70~79점)</span><span><i style="background:var(--gD);outline:1px solid #b8cde6"></i>D (70점 미만)</span></div>
+ <svg viewBox="0 0 640 208" role="img" aria-label="반별 등급 분포"><text x="78" y="29.0" class="axis lbl" text-anchor="end">2학년 1반</text><g class="hit" data-tip="2학년 1반 · A등급|5명 (33%)"><rect class="gA" x="88.0" y="8" width="175.3" height="34" rx="4"/><text x="175.7" y="29.0" class="seg segA" text-anchor="middle">A 5</text></g><g class="hit" data-tip="2학년 1반 · B등급|4명 (27%)"><rect class="gB" x="265.3" y="8" width="139.9" height="34" rx="0"/><text x="335.3" y="29.0" class="seg segB" text-anchor="middle">B 4</text></g><g class="hit" data-tip="2학년 1반 · C등급|3명 (20%)"><rect class="gC" x="407.2" y="8" width="104.4" height="34" rx="0"/><text x="459.4" y="29.0" class="seg segC" text-anchor="middle">C 3</text></g><g class="hit" data-tip="2학년 1반 · D등급|3명 (20%)"><rect class="gD" x="513.6" y="8" width="106.4" height="34" rx="4"/><text x="566.8" y="29.0" class="seg segD" text-anchor="middle">D 3</text></g><text x="78" y="77.0" class="axis lbl" text-anchor="end">2학년 2반</text><g class="hit" data-tip="2학년 2반 · A등급|5명 (33%)"><rect class="gA" x="88.0" y="56" width="175.3" height="34" rx="4"/><text x="175.7" y="77.0" class="seg segA" text-anchor="middle">A 5</text></g><g class="hit" data-tip="2학년 2반 · B등급|4명 (27%)"><rect class="gB" x="265.3" y="56" width="139.9" height="34" rx="0"/><text x="335.3" y="77.0" class="seg segB" text-anchor="middle">B 4</text></g><g class="hit" data-tip="2학년 2반 · C등급|2명 (13%)"><rect class="gC" x="407.2" y="56" width="68.9" height="34" rx="0"/><text x="441.7" y="77.0" class="seg segC" text-anchor="middle">C 2</text></g><g class="hit" data-tip="2학년 2반 · D등급|4명 (27%)"><rect class="gD" x="478.1" y="56" width="141.9" height="34" rx="4"/><text x="549.1" y="77.0" class="seg segD" text-anchor="middle">D 4</text></g><text x="78" y="125.0" class="axis lbl" text-anchor="end">2학년 3반</text><g class="hit" data-tip="2학년 3반 · A등급|6명 (40%)"><rect class="gA" x="88.0" y="104" width="210.8" height="34" rx="4"/><text x="193.4" y="125.0" class="seg segA" text-anchor="middle">A 6</text></g><g class="hit" data-tip="2학년 3반 · B등급|4명 (27%)"><rect class="gB" x="300.8" y="104" width="139.9" height="34" rx="0"/><text x="370.7" y="125.0" class="seg segB" text-anchor="middle">B 4</text></g><g class="hit" data-tip="2학년 3반 · C등급|3명 (20%)"><rect class="gC" x="442.7" y="104" width="104.4" height="34" rx="0"/><text x="494.9" y="125.0" class="seg segC" text-anchor="middle">C 3</text></g><g class="hit" data-tip="2학년 3반 · D등급|2명 (13%)"><rect class="gD" x="549.1" y="104" width="70.9" height="34" rx="4"/><text x="584.5" y="125.0" class="seg segD" text-anchor="middle">D 2</text></g><text x="78" y="173.0" class="axis lbl" text-anchor="end">전체</text><g class="hit" data-tip="전체 · A등급|16명 (36%)"><rect class="gA" x="88.0" y="152" width="187.2" height="34" rx="4"/><text x="181.6" y="173.0" class="seg segA" text-anchor="middle">A 16</text></g><g class="hit" data-tip="전체 · B등급|12명 (27%)"><rect class="gB" x="277.2" y="152" width="139.9" height="34" rx="0"/><text x="347.1" y="173.0" class="seg segB" text-anchor="middle">B 12</text></g><g class="hit" data-tip="전체 · C등급|8명 (18%)"><rect class="gC" x="419.0" y="152" width="92.6" height="34" rx="0"/><text x="465.3" y="173.0" class="seg segC" text-anchor="middle">C 8</text></g><g class="hit" data-tip="전체 · D등급|9명 (20%)"><rect class="gD" x="513.6" y="152" width="106.4" height="34" rx="4"/><text x="566.8" y="173.0" class="seg segD" text-anchor="middle">D 9</text></g></svg></div>
+</div>
+<div class="scroll"><table><thead><tr><th>학급</th><th>인원</th><th>평균</th><th>최고</th><th>최저</th><th>표준편차</th><th>중앙값</th><th>A</th><th>B</th><th>C</th><th>D</th><th>확인 필요</th><th>확인 필요 제외 평균</th><th>만족도 평균</th></tr></thead>
+<tbody><tr class=""><th>2학년 1반</th><td>15</td><td>79.7</td><td>99</td><td>46</td><td>15.6</td><td>81.0</td><td>5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>84.8</td><td>4.13 <small>(15명)</small></td></tr><tr class=""><th>2학년 2반</th><td>15</td><td>78.7</td><td>99</td><td>42</td><td>15.8</td><td>84.0</td><td>5</td><td>4</td><td>2</td><td>4</td><td>2</td><td>83.5</td><td>4.14 <small>(14명)</small></td></tr><tr class=""><th>2학년 3반</th><td>15</td><td>82.8</td><td>97</td><td>49</td><td>12.1</td><td>85.0</td><td>6</td><td>4</td><td>3</td><td>2</td><td>1</td><td>85.2</td><td>4.29 <small>(14명)</small></td></tr><tr class="sum"><th>전체</th><td>45</td><td>80.4</td><td>99</td><td>42</td><td>14.7</td><td>84.0</td><td>16</td><td>12</td><td>8</td><td>9</td><td>5</td><td>84.5</td><td>4.19 <small>(43명)</small></td></tr></tbody></table></div>
+<h3>항목별 평균</h3>
+<table><thead><tr><th>학급</th><th>탐구보고서</th><th>모둠발표</th><th>성찰일지</th></tr></thead><tbody><tr class=""><th>2학년 1반</th><td>30.3 <small>/40</small></td><td>24.0 <small>/30</small></td><td>25.5 <small>/30</small></td></tr><tr class=""><th>2학년 2반</th><td>30.0 <small>/40</small></td><td>24.9 <small>/30</small></td><td>23.9 <small>/30</small></td></tr><tr class=""><th>2학년 3반</th><td>30.9 <small>/40</small></td><td>25.9 <small>/30</small></td><td>25.9 <small>/30</small></td></tr><tr class="sum"><th>전체</th><td>30.4 <small>/40</small></td><td>24.9 <small>/30</small></td><td>25.1 <small>/30</small></td></tr></tbody></table>
+<div class="hl">평균이 가장 높은 반은 <b>2학년 3반</b>(82.8점)입니다. 반 사이 평균 차이는 4.1점으로 크지 않습니다. 각 반 최저점은 결시·미제출로 0점 처리된 학생 때문에 낮게 나온 경우가 많으니 '확인 필요 제외 평균'도 함께 참고해 주세요.</div>
+<p class="note">등급 기준: 90점 이상 A, 80점 이상 B, 70점 이상 C, 70점 미만 D (학교 기본 규칙, 원자료에 별도 기준 없음). 표준편차는 반 전체 학생 기준(모집단)입니다. 만족도 평균에서 무응답은 뺐습니다.</p>
+</section>
+
+<section><h2>2. 확인이 필요한 학생 (0점 처리)</h2><p>원자료가 빈칸·결시·미제출인 평가 점수는 규칙에 따라 0점으로 계산했고, 해당 학생은 재응시·추가 제출 확인 대상으로 따로 표시했습니다(1반 2명, 2반 2명, 3반 1명, 총 5명).</p><p class="note">공개본에서는 개인정보 보호를 위해 학생 명단과 학생별 점수를 싣지 않았습니다.</p></section>
+
+<section><h2>3. 주관식 건의사항 주제별 요약</h2>
+<p>응답 45건을 주제별로 묶었습니다. 긍정 의견 <b>23건</b>, 개선 요청 <b>18건</b>, 후속 조치 문의 <b>3건</b>입니다.</p>
+<div class="tb"><span class="tbl">협력·참여형 활동에 대한 만족</span><span class="tbbar"><i class="긍정" style="width:28.9%"></i></span><span class="tbn">13</span></div><div class="tb"><span class="tbl">자료·설명·정리 활동이 이해에 도움</span><span class="tbbar"><i class="긍정" style="width:22.2%"></i></span><span class="tbn">10</span></div><div class="tb"><span class="tbl">예시·학습 자료와 활동을 더 원함</span><span class="tbbar"><i class="요청" style="width:15.6%"></i></span><span class="tbn">7</span></div><div class="tb"><span class="tbl">평가 기준·일정 안내를 더 분명하게</span><span class="tbbar"><i class="요청" style="width:13.3%"></i></span><span class="tbn">6</span></div><div class="tb"><span class="tbl">활동·준비 시간이 부족함</span><span class="tbbar"><i class="요청" style="width:11.1%"></i></span><span class="tbn">5</span></div><div class="tb"><span class="tbl">결시·미제출 후속 조치 문의</span><span class="tbbar"><i class="확인" style="width:6.7%"></i></span><span class="tbn">3</span></div><div class="tb"><span class="tbl">특별한 의견 없음</span><span class="tbbar"><i class="기타" style="width:2.2%"></i></span><span class="tbn">1</span></div>
+<div class="hl"><b>수업 개선 포인트</b><br>
+① 보고서 예시 문장·양식 예시와 탐구 주제 예시를 미리 제공하기 ② 채점 기준(감점 요소·분량)과 수행평가 일정을 일주일 전에 안내하고 마감 전에 다시 알리기 ③ 보고서 작성·발표 준비 시간을 조금 더 확보하고 다른 과목과 일정 겹침 피하기 ④ 모둠 역할 분담 가이드 제공하기 ⑤ 결시·미제출 학생에게 재응시·보충 제출 일정 안내하기</div>
+<details class="theme 긍정" open><summary><span class="tag">긍정</span><b>협력·참여형 활동에 대한 만족</b><span class="cnt">13건</span></summary><p class="summ">모둠 실험·토론·발표, 친구 발표에 피드백하기 등 학생이 직접 참여하는 수업 방식이 가장 많이 칭찬받았습니다.</p><ul><li>모둠 친구들과 직접 실험하고 발표해서 개념이 훨씬 잘 이해됐어요. <span class="who">(1반)</span></li><li>활동지랑 토론 중심으로 모둠 활동하니까 집중이 잘 돼요! <span class="who">(1반)</span></li><li>직접 자료를 찾고 토론하는 수업이라 지루하지 않았어요. <span class="who">(1반)</span></li><li>친구들 발표를 듣고 피드백 적는 활동이 인상 깊었습니다. <span class="who">(1반)</span></li><li>선생님 설명이 쉽고 모둠 토의 분위기가 좋았습니다. <span class="who">(1반)</span></li><li>모둠끼리 의견 나누고 발표하는 과정이 재미있었어요. <span class="who">(2반)</span></li><li>친구들과 협력해서 결과물을 만드니 뿌듯했습니다. <span class="who">(2반)</span></li><li>모둠 토론에서 다양한 생각을 들을 수 있어서 좋았습니다. <span class="who">(2반)</span></li><li>직접 탐구하고 발표하는 수업 방식이 정말 마음에 들어요. <span class="who">(3반)</span></li><li>모둠원들과 역할을 나눠서 협력하는 게 즐거웠어요. <span class="who">(3반)</span></li><li>모둠별 발표 피드백 활동이 너무 유익하고 재밌었습니다! <span class="who">(3반)</span></li><li>모둠 토론 주제가 흥미로웠습니다. <span class="who">(3반)</span></li><li>직접 참여하는 활동이 많아서 수업 시간이 금방 지나갔어요. <span class="who">(3반)</span></li></ul></details><details class="theme 긍정" open><summary><span class="tag">긍정</span><b>자료·설명·정리 활동이 이해에 도움</b><span class="cnt">10건</span></summary><p class="summ">예시 자료, 채점 기준표 사전 배부, 시각 자료·도표, 실생활 사례, 마무리 정리 활동, 친절한 피드백이 도움이 되었다는 의견입니다.</p><ul><li>선생님이 예시 자료를 먼저 보여주셔서 보고서 쓰기가 쉬웠습니다. <span class="who">(1반)</span></li><li>채점 기준표를 미리 나눠주셔서 준비하기 편했어요. <span class="who">(1반)</span></li><li>실험 사진이나 정리 도표로 설명해 주셔서 이해가 빨랐어요. <span class="who">(2반)</span></li><li>수업 끝날 때 정리 활동을 하니까 기억에 오래 남아요. <span class="who">(2반)</span></li><li>실생활 사례랑 연결해 주셔서 과목에 흥미가 생겼습니다. <span class="who">(2반)</span></li><li>활동지 구성이 깔끔해서 순서대로 따라가기 편했어요. <span class="who">(2반)</span></li><li>시각 자료랑 사례가 많아서 지루할 틈이 없었어요! <span class="who">(2반)</span></li><li>정리 활동지와 시각 자료 덕분에 시험 공부에도 도움이 됐습니다. <span class="who">(3반)</span></li><li>선생님이 질문에 친절하게 피드백해 주셔서 자신감이 생겼어요. <span class="who">(3반)</span></li><li>시각 자료를 크게 띄워주셔서 뒷자리에서도 잘 보였어요. <span class="who">(3반)</span></li></ul></details><details class="theme 요청" open><summary><span class="tag">요청</span><b>예시·학습 자료와 활동을 더 원함</b><span class="cnt">7건</span></summary><p class="summ">보고서 예시(문장·양식), 탐구 주제 예시, 용어 정리표, 시각 자료, 핵심 확인 문제, 실험·체험 활동 확대를 요청했습니다.</p><ul><li>수업 영상이나 시각 자료를 더 많이 보여주시면 좋겠어요. <span class="who">(1반)</span></li><li>보고서 양식이 조금 복잡해서 예시를 하나 더 보고 싶어요. <span class="who">(1반)</span></li><li>수업 마무리에 핵심 정리 확인 문제를 자주 풀었으면 좋겠어요. <span class="who">(1반)</span></li><li>탐구 주제를 정하는 게 어려워서 제출을 못 했어요. 주제 예시가 더 필요해요. <span class="who">(2반)</span></li><li>어려운 용어가 많아서 용어 정리표를 나눠주시면 좋겠어요. <span class="who">(2반)</span></li><li>보고서 쓸 때 참고할 만한 예시 문장이 있으면 좋겠어요. <span class="who">(3반)</span></li><li>다음 단원에도 실험이나 체험 활동을 많이 했으면 좋겠어요. <span class="who">(3반)</span></li></ul></details><details class="theme 요청" open><summary><span class="tag">요청</span><b>평가 기준·일정 안내를 더 분명하게</b><span class="cnt">6건</span></summary><p class="summ">감점 요소·단계별 채점 기준, 보고서 분량 기준, 모둠 역할 분담 가이드, 수행평가 안내문 사전 배부와 마감 재공지를 요청했습니다.</p><ul><li>보고서 마감 날짜를 까먹어서 못 냈어요. 알림장에 한 번 더 올려주세요. <span class="who">(1반)</span></li><li>모둠 발표 때 역할이 한 명에게 몰리지 않게 가이드가 있으면 좋겠어요. <span class="who">(1반)</span></li><li>채점 기준에서 어떤 부분이 감점되는지 더 자세히 알고 싶어요. <span class="who">(2반)</span></li><li>수행평가 안내문을 일주일 전에 미리 주시면 준비가 수월할 것 같아요. <span class="who">(3반)</span></li><li>채점 기준을 단계별로 좀 더 쉽게 설명해 주시면 좋겠어요. <span class="who">(3반)</span></li><li>보고서 분량 기준을 정확히 알려주시면 부담이 덜할 것 같아요. <span class="who">(3반)</span></li></ul></details><details class="theme 요청" open><summary><span class="tag">요청</span><b>활동·준비 시간이 부족함</b><span class="cnt">5건</span></summary><p class="summ">보고서 작성·모둠 활동·발표 준비 시간이 촉박했고, 다른 과목 수행평가와 기간이 겹쳐 부담이 컸다는 의견입니다.</p><ul><li>수업은 재밌는데 탐구보고서 작성 시간이 10분만 더 있었으면 좋겠어요. <span class="who">(1반)</span></li><li>수행평가 기간이 다른 과목이랑 겹쳐서 시간이 부족했어요. <span class="who">(1반)</span></li><li>활동 시간이 조금 촉박해서 다음엔 5분 정도 여유가 있으면 좋겠어요. <span class="who">(2반)</span></li><li>발표 준비 시간을 한 차시만 더 주시면 완성도가 높아질 것 같아요. <span class="who">(2반)</span></li><li>모둠 활동 시간이 조금 짧아서 마무리할 때 급했어요. <span class="who">(3반)</span></li></ul></details><details class="theme 확인" open><summary><span class="tag">확인</span><b>결시·미제출 후속 조치 문의</b><span class="cnt">3건</span></summary><p class="summ">재응시 일정, 성찰일지·보고서 보충 제출 가능 여부를 묻는 문의입니다. 답변과 일정 안내가 필요합니다.</p><ul><li>발표 날 아파서 못 왔는데 재응시 일정을 알고 싶습니다. <span class="who">(1반)</span></li><li>성찰일지 제출하는 걸 깜빡했어요. 다음 시간에 내도 될까요? <span class="who">(2반)</span></li><li>개인 사정으로 보고서를 못 냈습니다. 보충 제출 방법 알려주세요. <span class="who">(3반)</span></li></ul></details><details class="theme 기타" ><summary><span class="tag">기타</span><b>특별한 의견 없음</b><span class="cnt">1건</span></summary><p class="summ">특별한 건의사항이 없다는 응답입니다.</p><ul><li>특별한 건의사항 없습니다. 수업 괜찮았어요. <span class="who">(2반)</span></li></ul></details>
+<p class="note">각 의견 뒤 괄호는 학급입니다. 한 응답에 여러 내용이 있으면 가장 핵심인 주제 하나로 분류했습니다.</p>
+</section>
+
+<section><h2>4. 데이터 정리 내역</h2>
+<div><span class="chip">반 표기 통일 <b>3건</b></span><span class="chip">'점' 단위 문자 제거 <b>2건</b></span><span class="chip">빈칸·결시·미제출 → 0점 <b>5건</b></span><span class="chip">만족도 무응답(결측 유지) <b>2건</b></span><span class="chip">총 <b>12건</b></span></div>
+<h3>적용한 규칙</h3>
+<ol class="rules">
+<li>학급 표기('2-1', '2반', '2-3')는 <b>'2학년 O반'</b>으로 통일했습니다. 학번에 들어 있는 반 정보와 일치하는지 대조했습니다.</li>
+<li>'35점', '28점'처럼 단위 문자가 붙은 점수는 <b>숫자만</b> 남겼습니다.</li>
+<li>평가 점수(탐구보고서·모둠발표·성찰일지)의 <b>빈칸·결시·미제출은 0점</b>으로 계산하고 비고에 재응시/추가 제출 확인 필요를 표시했습니다.</li>
+<li>수업만족도는 평가 점수가 아닌 설문 문항이라 빈칸을 0점으로 바꾸지 않았습니다. <b>무응답(결측)</b>으로 두고 평균에서 뺐습니다.</li>
+<li>성명은 공백·중복 여부를 점검했습니다. 이름 표기 오류와 동명이인은 없었습니다. 학번 중복, 점수 범위(만점 초과·음수), 만족도 범위(1~5)도 이상이 없었습니다.</li>
+<li>원본 파일(실습2_수행평가_설문원자료.xlsx)은 수정하지 않았습니다. 학생별 상세 자료는 공개하지 않습니다.</li>
+</ol>
+<h3>수정 상세 (12건)</h3>
+<div class="scroll"><table><thead><tr><th>번호</th><th>항목</th><th>원래 값</th><th>처리 값</th><th>적용 규칙</th></tr></thead><tbody><tr><td>1</td><td>학급</td><td>2-1</td><td>2학년 1반</td><td class="l">반 표기를 &#x27;2학년 O반&#x27;으로 통일 (학번 3번째 자리로 반 확인)</td></tr><tr><td>2</td><td>탐구보고서</td><td>35점</td><td>35</td><td class="l">단위 문자(&#x27;점&#x27;) 제거 후 숫자로 변환</td></tr><tr><td>3</td><td>탐구보고서</td><td>(빈칸)</td><td>0</td><td class="l">빈칸 → 0점 처리, 비고에 확인 필요 표시</td></tr><tr><td>4</td><td>모둠발표</td><td>결시</td><td>0</td><td class="l">&#x27;결시&#x27; → 0점 처리, 비고에 재응시/추가 제출 확인 필요 표시</td></tr><tr><td>5</td><td>성찰일지</td><td>28점</td><td>28</td><td class="l">단위 문자(&#x27;점&#x27;) 제거 후 숫자로 변환</td></tr><tr><td>6</td><td>학급</td><td>2반</td><td>2학년 2반</td><td class="l">반 표기를 &#x27;2학년 O반&#x27;으로 통일 (학번 3번째 자리로 반 확인)</td></tr><tr><td>7</td><td>탐구보고서</td><td>미제출</td><td>0</td><td class="l">&#x27;미제출&#x27; → 0점 처리, 비고에 재응시/추가 제출 확인 필요 표시</td></tr><tr><td>8</td><td>성찰일지</td><td>(빈칸)</td><td>0</td><td class="l">빈칸 → 0점 처리, 비고에 확인 필요 표시</td></tr><tr><td>9</td><td>수업만족도</td><td>(빈칸)</td><td>(빈칸 유지)</td><td class="l">설문 문항이므로 0점 처리하지 않고 무응답(결측)으로 두어 평균에서 제외</td></tr><tr><td>10</td><td>학급</td><td>2-3</td><td>2학년 3반</td><td class="l">반 표기를 &#x27;2학년 O반&#x27;으로 통일 (학번 3번째 자리로 반 확인)</td></tr><tr><td>11</td><td>탐구보고서</td><td>(빈칸)</td><td>0</td><td class="l">빈칸 → 0점 처리, 비고에 확인 필요 표시</td></tr><tr><td>12</td><td>수업만족도</td><td>(빈칸)</td><td>(빈칸 유지)</td><td class="l">설문 문항이므로 0점 처리하지 않고 무응답(결측)으로 두어 평균에서 제외</td></tr></tbody></table></div>
+</section>
+<p class="note" style="text-align:center;margin-top:18px">이 리포트는 인터넷 연결 없이 열리는 파일 하나로 만들었습니다. 인쇄할 때는 A4에 맞춰 출력됩니다.</p>
+</div>
+<div id="tip"></div>
+<script>
+(function(){var tip=document.getElementById('tip');
+document.querySelectorAll('.hit').forEach(function(g){
+ g.addEventListener('mousemove',function(e){var p=g.getAttribute('data-tip').split('|');
+  tip.innerHTML='<b>'+p[0]+'</b>'+p.slice(1).join('<br>');tip.style.display='block';
+  var x=e.clientX+14,y=e.clientY+14;if(x+tip.offsetWidth>innerWidth-8)x=e.clientX-tip.offsetWidth-14;
+  tip.style.left=x+'px';tip.style.top=y+'px';});
+ g.addEventListener('mouseleave',function(){tip.style.display='none';});});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
+})();
+</script>
+</body></html>
